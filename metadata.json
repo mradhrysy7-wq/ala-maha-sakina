@@ -1,0 +1,6 @@
+{
+  "name": "على مَهل",
+  "description": "مساحة عربية هادئة لأفكار بسيطة تساعدك على تنظيم يومك وبيتك من دون ضغط الكمال.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
