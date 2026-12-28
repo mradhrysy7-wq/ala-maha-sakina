@@ -359,5 +359,251 @@ export function ArticleIllustration({type}: {type: Article['illustration']}) {
           <rect x="142" y="120" width="48" height="4" rx="2" fill="#E5EAE3" opacity="0.4" />
         </svg>
       );
+
+    case 'ayah':
+      return (
+        <svg viewBox="0 0 320 190" className="w-full h-full block">
+          {/* Calm arch doorway into soft morning light */}
+          <circle cx="160" cy="86" r="56" fill="var(--amber)" opacity="0.22" />
+          <path d="M100 166 V90 A60 60 0 0 1 220 90 V166 Z" fill="none" stroke="var(--sage)" strokeWidth="2.5" opacity="0.65" />
+          <path d="M112 166 V92 A48 48 0 0 1 208 92 V166 Z" fill="var(--sage)" opacity="0.16" />
+          {/* Crescent & subtle lantern light */}
+          <path d="M166 56 a18 18 0 1 0 14 28 a13 13 0 1 1 -14 -28 z" fill="var(--amber)" opacity="0.92" />
+          {/* Quiet horizon lines representing ease after hardship */}
+          <line x1="126" y1="122" x2="194" y2="122" stroke="var(--sage)" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+          <line x1="138" y1="134" x2="182" y2="134" stroke="var(--sage)" strokeWidth="2" strokeLinecap="round" opacity="0.38" />
+          <rect x="74" y="164" width="172" height="5" rx="2.5" fill="var(--sage)" opacity="0.4" />
+        </svg>
+      );
+
+    case 'hadith':
+      return (
+        <svg viewBox="0 0 320 190" className="w-full h-full block">
+          {/* Steady stepping stones along a gentle path */}
+          <circle cx="160" cy="54" r="22" fill="var(--amber)" opacity="0.26" />
+          <circle cx="160" cy="54" r="7" fill="var(--amber)" opacity="0.92" />
+          <ellipse cx="160" cy="156" rx="34" ry="8" fill="var(--sage)" opacity="0.62" />
+          <ellipse cx="144" cy="134" rx="26" ry="7" fill="var(--sage)" opacity="0.48" />
+          <ellipse cx="168" cy="114" rx="21" ry="6" fill="var(--sage)" opacity="0.38" />
+          <ellipse cx="154" cy="96" rx="15" ry="4.5" fill="var(--sage)" opacity="0.28" />
+          <ellipse cx="162" cy="82" rx="10" ry="3" fill="var(--sage)" opacity="0.22" />
+          {/* Soft botanical arcs framing path */}
+          <path d="M74 166 Q94 118 118 100" stroke="var(--sage)" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.38" />
+          <path d="M246 166 Q226 118 202 100" stroke="var(--sage)" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.38" />
+        </svg>
+      );
+
+    case 'prophet':
+      return (
+        <svg viewBox="0 0 320 190" className="w-full h-full block">
+          {/* Calm deep night waves & warm distant star */}
+          <circle cx="160" cy="60" r="28" fill="var(--amber)" opacity="0.18" />
+          <circle cx="160" cy="60" r="5" fill="var(--amber)" opacity="0.95" />
+          <path d="M160 44 V76 M144 60 H176" stroke="var(--amber)" strokeWidth="1.2" strokeLinecap="round" opacity="0.5" />
+          {/* Layered calm ocean waves */}
+          <path d="M0 118 Q80 96 160 118 T320 118 V190 H0 Z" fill="#5D7872" opacity="0.25" />
+          <path d="M0 136 Q80 116 160 136 T320 136 V190 H0 Z" fill="#466059" opacity="0.36" />
+          <path d="M0 156 Q80 140 160 156 T320 156 V190 H0 Z" fill="#2E443C" opacity="0.52" />
+          {/* Subtle reflection of light on water */}
+          <line x1="150" y1="126" x2="170" y2="126" stroke="var(--amber)" strokeWidth="2" strokeLinecap="round" opacity="0.45" />
+          <line x1="154" y1="138" x2="166" y2="138" stroke="var(--amber)" strokeWidth="1.6" strokeLinecap="round" opacity="0.3" />
+        </svg>
+      );
   }
+}
+
+export function RainyRoadBackdrop() {
+  const streaks = [
+    {left: '6%', duration: '1.8s', delay: '0s', height: '14%'},
+    {left: '14%', duration: '2.3s', delay: '0.6s', height: '18%'},
+    {left: '23%', duration: '1.9s', delay: '1.1s', height: '12%'},
+    {left: '34%', duration: '2.5s', delay: '0.2s', height: '16%'},
+    {left: '44%', duration: '2.1s', delay: '0.8s', height: '14%'},
+    {left: '56%', duration: '1.7s', delay: '0.4s', height: '15%'},
+    {left: '65%', duration: '2.4s', delay: '1.3s', height: '19%'},
+    {left: '74%', duration: '2.0s', delay: '0.1s', height: '13%'},
+    {left: '83%', duration: '2.2s', delay: '0.9s', height: '17%'},
+    {left: '92%', duration: '1.85s', delay: '0.5s', height: '14%'},
+  ];
+
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <svg
+        viewBox="0 0 1440 760"
+        preserveAspectRatio="xMidYMid slice"
+        className="w-full h-full opacity-90"
+      >
+        <defs>
+          <linearGradient id="rain-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#0E1512" />
+            <stop offset="48%" stopColor="#1A2620" />
+            <stop offset="100%" stopColor="#101714" />
+          </linearGradient>
+          <radialGradient id="mist-clearing" cx="50%" cy="46%" r="36%">
+            <stop offset="0%" stopColor="#5D7466" stopOpacity="0.42" />
+            <stop offset="55%" stopColor="#2A3A31" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#121815" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="distant-amber-light" cx="50%" cy="46%" r="12%">
+            <stop offset="0%" stopColor="#D9A76A" stopOpacity="0.52" />
+            <stop offset="40%" stopColor="#B87A4A" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#121815" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="wet-asphalt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#29332E" stopOpacity="0.7" />
+            <stop offset="45%" stopColor="#1A221E" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#121815" stopOpacity="1" />
+          </linearGradient>
+        </defs>
+
+        <rect width="1440" height="760" fill="url(#rain-sky)" />
+        <rect width="1440" height="760" fill="url(#mist-clearing)" />
+
+        {/* Distant canopy tree silhouettes arching over road */}
+        <path
+          d="M0 0 H1440 V360 Q1140 240 880 300 Q720 340 560 300 Q300 240 0 360 Z"
+          fill="#0D1410"
+          opacity="0.72"
+        />
+        <g fill="#131D17" opacity="0.88">
+          <ellipse cx="140" cy="180" rx="220" ry="170" />
+          <ellipse cx="340" cy="240" rx="180" ry="150" />
+          <ellipse cx="1300" cy="180" rx="220" ry="170" />
+          <ellipse cx="1100" cy="240" rx="180" ry="150" />
+        </g>
+
+        {/* Wet perspective asphalt road */}
+        <polygon points="620,388 820,388 1280,760 160,760" fill="url(#wet-asphalt)" />
+        {/* Soft center road line reflection */}
+        <polygon points="717,406 723,406 734,760 706,760" fill="#DDE3DE" opacity="0.16" />
+        {/* Left & right soft curb edges */}
+        <line x1="620" y1="388" x2="160" y2="760" stroke="#6F8A78" strokeWidth="1.5" opacity="0.18" />
+        <line x1="820" y1="388" x2="1280" y2="760" stroke="#6F8A78" strokeWidth="1.5" opacity="0.18" />
+
+        {/* Distant warm amber road light + wet reflection */}
+        <ellipse cx="720" cy="368" rx="180" ry="120" fill="url(#distant-amber-light)" className="road-glow" />
+        <circle cx="678" cy="370" r="4" fill="#D9A76A" opacity="0.85" className="road-glow" />
+        <ellipse cx="678" cy="435" rx="6" ry="38" fill="#D9A76A" opacity="0.14" className="road-glow" />
+
+        {/* Gentle misty veil across horizon */}
+        <rect y="330" width="1440" height="120" fill="#212D27" opacity="0.18" />
+      </svg>
+
+      {/* Ultra-subtle animated falling rain streaks */}
+      <div className="absolute inset-0 overflow-hidden opacity-25">
+        {streaks.map((s, idx) => (
+          <span
+            key={idx}
+            className="rain-streak absolute top-0 w-px bg-gradient-to-b from-transparent via-[#9AA59F] to-transparent"
+            style={{
+              left: s.left,
+              height: s.height,
+              animationDuration: s.duration,
+              animationDelay: s.delay,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Measured dark forest scrim guaranteeing crisp Arabic text legibility */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(to left, rgba(18, 24, 21, 0.88) 0%, rgba(18, 24, 21, 0.62) 52%, rgba(18, 24, 21, 0.52) 100%)',
+        }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 h-32"
+        style={{
+          background: 'linear-gradient(to top, #121815 0%, rgba(18, 24, 21, 0) 100%)',
+        }}
+      />
+    </div>
+  );
+}
+
+export function RainyRoadCardIllustration() {
+  return (
+    <svg
+      viewBox="0 0 900 320"
+      className="w-full h-auto block select-none"
+      role="img"
+      aria-label="مشهد سينمائي لطريق ممطر وسط غابة خضراء ليلاً مع إشارة حمراء بعيدة"
+    >
+      <defs>
+        <linearGradient id="skyMist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#070d09" />
+          <stop offset="48%" stopColor="#172b1e" />
+          <stop offset="75%" stopColor="#294433" />
+          <stop offset="100%" stopColor="#0d1811" />
+        </linearGradient>
+        <radialGradient id="topCanopyLight" cx="50%" cy="15%" r="55%">
+          <stop offset="0%" stopColor="#f4f8f2" stopOpacity="0.34" />
+          <stop offset="55%" stopColor="#6fa07e" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#070d09" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#233128" />
+          <stop offset="40%" stopColor="#131c16" />
+          <stop offset="100%" stopColor="#080d0a" />
+        </linearGradient>
+        <linearGradient id="brightRoadLine" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
+          <stop offset="50%" stopColor="#f4f8f2" stopOpacity="0.88" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+        </linearGradient>
+        <radialGradient id="redTrafficBokeh" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#ff8a8a" stopOpacity="1" />
+          <stop offset="28%" stopColor="#e05252" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#e05252" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="redRoadReflect" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#e05252" stopOpacity="0.48" />
+          <stop offset="100%" stopColor="#e05252" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      {/* Sky & Canopy Filtered Light */}
+      <rect width="900" height="320" fill="url(#skyMist)" />
+      <rect width="900" height="320" fill="url(#topCanopyLight)" />
+
+      {/* Overhanging Dark Forest Trees */}
+      <path d="M0,0 L390,0 C340,65 290,115 245,155 C195,180 120,185 0,190 Z" fill="#08100b" />
+      <path d="M0,15 C245,10 310,75 265,135 C225,165 130,175 0,178 Z" fill="#101d14" opacity="0.9" />
+      <path d="M900,0 L510,0 C560,65 610,115 655,155 C705,180 780,185 900,190 Z" fill="#08100b" />
+      <path d="M900,15 C655,10 590,75 635,135 C675,165 770,175 900,178 Z" fill="#101d14" opacity="0.9" />
+
+      {/* Distant Red Traffic Light */}
+      <rect x="403" y="132" width="8" height="20" rx="2" fill="#060a07" />
+      <circle cx="407" cy="139" r="38" fill="url(#redTrafficBokeh)" className="animate-pulse-slow" />
+      <circle cx="407" cy="139" r="4.5" fill="#ff9e9e" />
+
+      {/* Wet Asphalt Road */}
+      <polygon points="365,160 535,160 890,320 10,320" fill="url(#asphalt)" />
+      {/* Horizon Mist Sheen */}
+      <ellipse cx="450" cy="166" rx="145" ry="22" fill="#f4f8f2" opacity="0.22" />
+      {/* Red Traffic Light Reflection on Wet Asphalt */}
+      <polygon points="399,165 415,165 402,265 360,265" fill="url(#redRoadReflect)" />
+
+      {/* Luminous White Center Road Line & Wet Glow */}
+      <polygon points="440,164 460,164 495,320 405,320" fill="#f4f8f2" opacity="0.12" />
+      <polygon points="447,164 453,164 464,320 436,320" fill="url(#brightRoadLine)" />
+
+      {/* Split Arrow Marking */}
+      <g transform="translate(300, 225) scale(1.05)" opacity="0.9">
+        <polygon points="20,58 38,58 52,14 39,14" fill="#f4f8f2" />
+        <polygon points="32,22 10,22 20,11 20,33" fill="#f4f8f2" />
+        <polygon points="50,22 76,22 65,11 65,33" fill="#f4f8f2" />
+      </g>
+
+      {/* Subtle Rain Streaks inside Hero View */}
+      <g stroke="#f4f8f2" strokeOpacity="0.2" strokeWidth="1.2">
+        <line x1="140" y1="20" x2="128" y2="82" />
+        <line x1="295" y1="45" x2="285" y2="105" />
+        <line x1="600" y1="15" x2="588" y2="80" />
+        <line x1="750" y1="70" x2="736" y2="138" />
+      </g>
+    </svg>
+  );
 }
