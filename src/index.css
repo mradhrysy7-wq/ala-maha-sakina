@@ -172,8 +172,6 @@
 /* Rain-mode Luminous Glass Cards */
 .rain .rain-glass-card {
   background: var(--card-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-color: var(--card-border);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
@@ -315,4 +313,307 @@ html.rain ::-webkit-scrollbar-thumb {
 
 html.rain ::-webkit-scrollbar-thumb:hover {
   background: #3b694c;
+}
+
+/* Atmosphere Settings: Reference-Inspired Seasonal Palettes, Lighting & Cards */
+:root {
+  --atmo-glow-rgb: 244, 248, 242;
+  --atmo-glow-alpha: 0;
+  --atmo-fog-alpha: 0;
+  --atmo-season-tint: transparent;
+}
+
+/* 1. Spring (الربيع): Sage green & ivory with soft misty morning light & whisper blush blossom glow */
+html[data-season="spring"] {
+  --season-page-bg: linear-gradient(180deg, #f7f8ef 0%, #eef4e7 52%, #e1ebd8 100%);
+  --season-header-bg: rgba(246, 248, 239, 0.86);
+  --season-band-bg: rgba(226, 237, 217, 0.62);
+  --season-card-bg: rgba(252, 253, 248, 0.88);
+  --season-card-hover: rgba(255, 255, 252, 0.96);
+  --season-card-border: rgba(88, 122, 82, 0.17);
+  --season-card-shadow: 0 12px 32px -18px rgba(64, 96, 58, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --season-card-hover-shadow: 0 18px 38px -16px rgba(64, 96, 58, 0.28), 0 0 24px rgba(220, 174, 182, 0.18);
+  --season-ink: #223623;
+  --season-muted: #4b604b;
+  --season-accent: #567952;
+  --season-btn-bg: #365236;
+  --season-btn-ink: #f7f9f2;
+  --season-banner-bg: linear-gradient(135deg, #355038 0%, #48684a 100%);
+  --season-banner-ink: #f6f8f1;
+  --season-glow-layer:
+    radial-gradient(ellipse 68% 48% at 50% -6%, rgba(255, 252, 240, calc(0.55 * var(--atmo-glow-alpha))) 0%, transparent 72%),
+    radial-gradient(circle at 12% 18%, rgba(142, 178, 134, calc(0.32 * var(--atmo-glow-alpha))) 0%, transparent 48%),
+    radial-gradient(circle at 88% 14%, rgba(232, 188, 196, calc(0.24 * var(--atmo-glow-alpha))) 0%, transparent 44%);
+  --season-fog-layer:
+    radial-gradient(ellipse 84% 46% at 22% 88%, rgba(247, 249, 240, 0.72) 0%, transparent 68%),
+    radial-gradient(ellipse 78% 44% at 80% 70%, rgba(222, 235, 214, 0.56) 0%, transparent 70%),
+    linear-gradient(to top, rgba(234, 242, 226, 0.52) 0%, transparent 56%);
+  --season-photo-opacity: 0.62;
+  --season-photo-scrim: linear-gradient(180deg, rgba(247, 249, 240, 0.72) 0%, rgba(238, 244, 231, 0.52) 48%, rgba(225, 235, 216, 0.78) 100%);
+}
+
+/* 2. Summer (الصيف): Golden & creamy horizon with soft warm sunlit rays */
+html[data-season="summer"] {
+  --season-page-bg: linear-gradient(180deg, #ecf1ee 0%, #fbf5e2 48%, #f0e1ba 100%);
+  --season-header-bg: rgba(248, 245, 233, 0.86);
+  --season-band-bg: rgba(243, 231, 197, 0.56);
+  --season-card-bg: rgba(255, 252, 242, 0.88);
+  --season-card-hover: rgba(255, 254, 248, 0.96);
+  --season-card-border: rgba(176, 134, 62, 0.2);
+  --season-card-shadow: 0 12px 32px -18px rgba(142, 104, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --season-card-hover-shadow: 0 18px 40px -16px rgba(142, 104, 42, 0.28), 0 0 28px rgba(246, 206, 122, 0.26);
+  --season-ink: #342b1b;
+  --season-muted: #68583f;
+  --season-accent: #9a7430;
+  --season-btn-bg: #6b5324;
+  --season-btn-ink: #fffaf0;
+  --season-banner-bg: linear-gradient(135deg, #5c4924 0%, #7c6332 100%);
+  --season-banner-ink: #fff9ec;
+  --season-glow-layer:
+    radial-gradient(ellipse 62% 52% at 14% 24%, rgba(255, 218, 132, calc(0.62 * var(--atmo-glow-alpha))) 0%, rgba(245, 198, 106, calc(0.24 * var(--atmo-glow-alpha))) 38%, transparent 72%),
+    linear-gradient(118deg, rgba(255, 232, 174, calc(0.32 * var(--atmo-glow-alpha))) 0%, transparent 48%),
+    radial-gradient(ellipse 72% 40% at 65% -4%, rgba(235, 243, 240, calc(0.45 * var(--atmo-glow-alpha))) 0%, transparent 65%);
+  --season-fog-layer:
+    radial-gradient(ellipse 84% 44% at 30% 88%, rgba(255, 247, 224, 0.58) 0%, transparent 68%),
+    linear-gradient(to top, rgba(245, 231, 194, 0.36) 0%, transparent 52%);
+  --season-photo-opacity: 0.64;
+  --season-photo-scrim: linear-gradient(180deg, rgba(244, 246, 241, 0.66) 0%, rgba(251, 245, 226, 0.48) 50%, rgba(240, 225, 186, 0.76) 100%);
+}
+
+/* 3. Autumn (الخريف): Earthy terracotta & dusty amber late-afternoon haze */
+html[data-season="autumn"] {
+  --season-page-bg: linear-gradient(180deg, #f3e4d3 0%, #e7cbb0 54%, #d6b18f 100%);
+  --season-header-bg: rgba(241, 226, 209, 0.86);
+  --season-band-bg: rgba(214, 178, 145, 0.54);
+  --season-card-bg: rgba(250, 240, 228, 0.88);
+  --season-card-hover: rgba(253, 246, 238, 0.96);
+  --season-card-border: rgba(145, 82, 48, 0.22);
+  --season-card-shadow: 0 12px 32px -18px rgba(102, 54, 30, 0.24), inset 0 1px 0 rgba(255, 248, 240, 0.78);
+  --season-card-hover-shadow: 0 18px 40px -16px rgba(102, 54, 30, 0.32), 0 0 26px rgba(217, 140, 82, 0.24);
+  --season-ink: #382117;
+  --season-muted: #664231;
+  --season-accent: #9f4f2f;
+  --season-btn-bg: #6f3822;
+  --season-btn-ink: #fcf4eb;
+  --season-banner-bg: linear-gradient(135deg, #542d1d 0%, #7a422b 100%);
+  --season-banner-ink: #fbf2e7;
+  --season-glow-layer:
+    radial-gradient(ellipse 68% 54% at 8% 14%, rgba(235, 162, 98, calc(0.48 * var(--atmo-glow-alpha))) 0%, transparent 66%),
+    radial-gradient(ellipse 60% 48% at 88% 36%, rgba(196, 108, 66, calc(0.3 * var(--atmo-glow-alpha))) 0%, transparent 62%),
+    radial-gradient(ellipse 76% 42% at 50% -6%, rgba(250, 228, 200, calc(0.4 * var(--atmo-glow-alpha))) 0%, transparent 70%);
+  --season-fog-layer:
+    radial-gradient(ellipse 84% 46% at 55% 68%, rgba(232, 198, 162, 0.56) 0%, transparent 70%),
+    radial-gradient(ellipse 72% 40% at 22% 84%, rgba(206, 148, 106, 0.38) 0%, transparent 68%),
+    linear-gradient(to top, rgba(218, 178, 142, 0.44) 0%, transparent 56%);
+  --season-photo-opacity: 0.6;
+  --season-photo-scrim: linear-gradient(180deg, rgba(243, 228, 211, 0.68) 0%, rgba(231, 203, 176, 0.52) 52%, rgba(214, 177, 143, 0.78) 100%);
+}
+
+/* 4. Winter (الشتاء): Misty slate-blue pine forest & cool-white vintage lamp glow */
+html[data-season="winter"] {
+  --season-page-bg: linear-gradient(180deg, #10171a 0%, #192427 48%, #0d1416 100%);
+  --season-header-bg: rgba(13, 20, 22, 0.8);
+  --season-band-bg: rgba(24, 34, 37, 0.62);
+  --season-card-bg: rgba(22, 32, 35, 0.7);
+  --season-card-hover: rgba(29, 42, 46, 0.84);
+  --season-card-border: rgba(208, 222, 228, 0.14);
+  --season-card-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(226, 238, 242, 0.1);
+  --season-card-hover-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.82), 0 0 26px rgba(214, 230, 238, 0.16);
+  --season-ink: #e8eef0;
+  --season-muted: #9eb0b5;
+  --season-accent: #7da1a8;
+  --season-btn-bg: rgba(226, 238, 242, 0.18);
+  --season-btn-ink: #f4f8f9;
+  --season-banner-bg: linear-gradient(135deg, #162225 0%, #24363a 100%);
+  --season-banner-ink: #eff5f6;
+  --season-glow-layer:
+    radial-gradient(ellipse 68% 42% at 50% -6%, rgba(188, 208, 214, calc(0.32 * var(--atmo-glow-alpha))) 0%, transparent 72%),
+    radial-gradient(circle at 26% 32%, rgba(var(--atmo-glow-rgb), calc(0.28 * var(--atmo-glow-alpha))) 0%, transparent 38%);
+  --season-fog-layer:
+    radial-gradient(ellipse 84% 46% at 32% 72%, rgba(164, 184, 190, 0.28) 0%, transparent 68%),
+    radial-gradient(ellipse 76% 42% at 74% 82%, rgba(130, 152, 160, 0.22) 0%, transparent 70%),
+    linear-gradient(to top, rgba(22, 31, 34, 0.42) 0%, transparent 56%);
+  --season-photo-opacity: 0.72;
+  --season-photo-scrim: linear-gradient(180deg, rgba(11, 17, 19, 0.68) 0%, rgba(18, 27, 30, 0.46) 48%, rgba(11, 17, 19, 0.76) 100%);
+}
+
+.season-photo-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.season-photo-backdrop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 700ms ease, transform 900ms ease;
+}
+
+.season-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--season-photo-scrim, transparent);
+  transition: background 600ms ease;
+}
+
+/* Apply seasonal gradients, glass cards & high-contrast typography whenever a season is active */
+html[data-season] body {
+  background: var(--season-page-bg) !important;
+  color: var(--season-ink) !important;
+}
+
+html[data-season] .season-page {
+  background: transparent !important;
+  color: var(--season-ink) !important;
+}
+
+html[data-season] .season-header {
+  background: var(--season-header-bg) !important;
+  border-color: var(--season-card-border) !important;
+}
+
+html[data-season] .season-band {
+  background: var(--season-band-bg) !important;
+  border-color: var(--season-card-border) !important;
+}
+
+html[data-season] .season-card {
+  background: var(--season-card-bg) !important;
+  border-color: var(--season-card-border) !important;
+  box-shadow: var(--season-card-shadow) !important;
+}
+
+html[data-season] .season-card:hover {
+  background: var(--season-card-hover) !important;
+  box-shadow: var(--season-card-hover-shadow) !important;
+}
+
+html[data-season] .season-banner {
+  background: var(--season-banner-bg) !important;
+  color: var(--season-banner-ink) !important;
+  border-color: var(--season-card-border) !important;
+}
+
+html[data-season] .season-ink {
+  color: var(--season-ink) !important;
+}
+
+html[data-season] .season-muted {
+  color: var(--season-muted) !important;
+}
+
+html[data-season] .season-accent {
+  color: var(--season-accent) !important;
+}
+
+html[data-season] .season-primary-btn {
+  background: var(--season-btn-bg) !important;
+  color: var(--season-btn-ink) !important;
+  border-color: var(--season-card-border) !important;
+}
+
+/* Soft seasonal card-image backdrop tint for Spring, Summer & Autumn */
+html[data-season="spring"] .season-media {
+  filter: saturate(0.95) brightness(1.03);
+}
+html[data-season="summer"] .season-media {
+  filter: sepia(0.14) saturate(1.06) brightness(1.03);
+}
+html[data-season="autumn"] .season-media {
+  filter: sepia(0.24) saturate(1.1) brightness(0.97);
+}
+html[data-season="winter"] .season-media {
+  filter: saturate(0.75) brightness(0.88) contrast(1.04);
+}
+
+.atmo-glow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: var(
+    --season-glow-layer,
+    radial-gradient(ellipse 72% 46% at 50% -4%, rgba(var(--atmo-glow-rgb), calc(var(--atmo-glow-alpha) * 0.34)) 0%, transparent 72%)
+  );
+  transition: background 0.6s ease, opacity 0.45s ease;
+}
+
+.atmo-fog-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--atmo-fog-alpha);
+  background: var(
+    --season-fog-layer,
+    radial-gradient(ellipse 80% 42% at 25% 88%, rgba(220, 232, 224, 0.36) 0%, transparent 68%),
+    linear-gradient(to top, rgba(196, 210, 201, 0.22) 0%, transparent 55%)
+  );
+  will-change: transform;
+  transition: opacity 0.55s ease, background 0.55s ease;
+  animation: fog-drift 32s ease-in-out infinite alternate;
+}
+
+@keyframes fog-drift {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.04);
+  }
+}
+
+/* Calm subtle range slider for Atmosphere panel */
+.calm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+.calm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  background: #f4f8f2;
+  border: 2px solid #24422f;
+  box-shadow: 0 0 10px rgba(244, 248, 242, 0.35);
+  transition: transform 150ms ease;
+}
+
+.calm-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.calm-slider::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  background: #f4f8f2;
+  border: 2px solid #24422f;
+  box-shadow: 0 0 10px rgba(244, 248, 242, 0.35);
+  cursor: pointer;
+}
+
+.calm-slider:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmo-fog-layer {
+    animation: none;
+  }
 }

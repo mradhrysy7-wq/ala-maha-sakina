@@ -8,7 +8,19 @@ interface RainDrop {
   opacity: number;
 }
 
-export function RainCanvas({active}: {active: boolean}) {
+interface RainCanvasProps {
+  active: boolean;
+  density?: number; // 10..100
+  tintRgb?: string; // "244, 248, 242"
+  lightSurface?: boolean;
+}
+
+export function RainCanvas({
+  active,
+  density = 55,
+  tintRgb = '244, 248, 242',
+  lightSurface = false,
+}: RainCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -28,20 +40,27 @@ export function RainCanvas({active}: {active: boolean}) {
     let width = 0;
     let height = 0;
     let drops: RainDrop[] = [];
+    let isVisible = !document.hidden;
+
+    const clamped = Math.max(10, Math.min(100, density));
+    const scaleFactor = clamped / 60;
 
     const createDrops = () => {
-      const count = Math.min(115, Math.max(48, Math.floor((width * height) / 14500)));
+      const baseCount = Math.floor((width * height) / 20000);
+      const count = Math.min(110, Math.max(14, Math.round(baseCount * scaleFactor)));
       drops = Array.from({length: count}, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        length: 14 + Math.random() * 24,
-        speed: 4.5 + Math.random() * 5.2,
-        opacity: 0.08 + Math.random() * 0.22,
+        length: 13 + Math.random() * 22,
+        speed: 4.2 + Math.random() * 4.8,
+        opacity: lightSurface
+          ? 0.08 + Math.random() * 0.14
+          : 0.09 + Math.random() * 0.24,
       }));
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
@@ -52,13 +71,16 @@ export function RainCanvas({active}: {active: boolean}) {
       createDrops();
     };
 
+    const strokeRgb = lightSurface ? '45, 66, 48' : tintRgb;
+
     const draw = () => {
+      if (!isVisible) return;
       ctx.clearRect(0, 0, width, height);
       ctx.lineWidth = 1;
       ctx.lineCap = 'round';
 
       for (const drop of drops) {
-        ctx.strokeStyle = `rgba(244, 248, 242, ${drop.opacity})`;
+        ctx.strokeStyle = `rgba(${strokeRgb}, ${drop.opacity})`;
         ctx.beginPath();
         ctx.moveTo(drop.x, drop.y);
         ctx.lineTo(drop.x - drop.length * 0.14, drop.y + drop.length);
@@ -76,16 +98,28 @@ export function RainCanvas({active}: {active: boolean}) {
       rafId = window.requestAnimationFrame(draw);
     };
 
+    const handleVisibility = () => {
+      isVisible = !document.hidden;
+      if (isVisible) {
+        window.cancelAnimationFrame(rafId);
+        rafId = window.requestAnimationFrame(draw);
+      } else {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+
     resize();
-    draw();
-    window.addEventListener('resize', resize);
+    if (isVisible) draw();
+    window.addEventListener('resize', resize, {passive: true});
+    document.addEventListener('visibilitychange', handleVisibility);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', handleVisibility);
       ctx.clearRect(0, 0, width, height);
     };
-  }, [active]);
+  }, [active, density, tintRgb, lightSurface]);
 
   if (!active) return null;
 
@@ -93,7 +127,7 @@ export function RainCanvas({active}: {active: boolean}) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-70 transition-opacity duration-700"
+      className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75 transition-opacity duration-700"
     />
   );
 }
